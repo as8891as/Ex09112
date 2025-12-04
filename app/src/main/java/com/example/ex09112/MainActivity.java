@@ -37,8 +37,8 @@ public class MainActivity extends AppCompatActivity {
 
     private boolean validInput() {
         try {
-            Double.parseDouble(eT_top.getText().toString());
-            Double.parseDouble(eT_bottom.getText().toString());
+            num1 = Double.parseDouble(eT_top.getText().toString());
+            num2 = Double.parseDouble(eT_bottom.getText().toString());
         }
         catch (NumberFormatException e) {
             return false;
@@ -48,10 +48,13 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.clear) {
+            eT_top.getText().clear();
+            eT_bottom.getText().clear();
+            tV_answer.setText("");
+        }
         if (validInput()) {
-            int id = item.getItemId();
-            num1 = Double.parseDouble(eT_top.getText().toString());
-            num2 = Double.parseDouble(eT_bottom.getText().toString());
             if (id == R.id.add) {
                 tV_answer.setText((num1+num2)+"");
             }
@@ -63,11 +66,6 @@ public class MainActivity extends AppCompatActivity {
             }
             else if (id == R.id.divide) {
                 tV_answer.setText((num1/num2)+"");
-            }
-            else {
-                eT_top.getText().clear();
-                eT_bottom.getText().clear();
-                tV_answer.setText("");
             }
         }
         return super.onOptionsItemSelected(item);
