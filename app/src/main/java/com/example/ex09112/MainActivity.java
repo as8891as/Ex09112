@@ -35,15 +35,8 @@ public class MainActivity extends AppCompatActivity {
         return super.onCreateOptionsMenu(menu);
     }
 
-    private boolean validInput() {
-        try {
-            num1 = Double.parseDouble(eT_top.getText().toString());
-            num2 = Double.parseDouble(eT_bottom.getText().toString());
-        }
-        catch (NumberFormatException e) {
-            return false;
-        }
-        return true;
+    private boolean validInput(String str) {
+        return str.matches("-?\\d*\\.?\\d+");
     }
 
     @Override
@@ -54,7 +47,9 @@ public class MainActivity extends AppCompatActivity {
             eT_bottom.getText().clear();
             tV_answer.setText("");
         }
-        if (validInput()) {
+        if (validInput(eT_top.getText().toString()) && validInput(eT_bottom.getText().toString())) {
+            num1 = Double.parseDouble(eT_top.getText().toString());
+            num2 = Double.parseDouble(eT_bottom.getText().toString());
             if (id == R.id.add) {
                 tV_answer.setText((num1+num2)+"");
             }
